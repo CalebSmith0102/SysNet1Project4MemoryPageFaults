@@ -24,6 +24,25 @@
  char matrix[ROW_COUNT][ROW_SIZE];
 
  /*
+ * Writes to the array in column-major order
+ * 
+ * @param mat array of characters
+ * @param rowSize size of a row in mat
+ * @param rowCount number of rows in mat
+ * @param val character to be written to each element
+ */
+ void WriteCol(char mat[][ROW_SIZE], int rowSize, int rowCount, char val){
+    //loop through columns (row elements)
+    for(int i = 0; i < rowCount; i++){
+        //loop through elements in the current column
+        for(int j = 0; j < rowSize; j++){
+            //set element to val
+            mat[j][i] = val;
+        }
+    }
+ }
+
+  /*
  * Writes to the array in row-major order
  * 
  * @param mat array of characters
@@ -37,31 +56,33 @@
         //loop through elements in the current row
         for(int j = 0; j < rowSize; j++){
             //set element to val
-            mat[j][i] = val;
-        }
-    }
- }
-
-  /*
- * Writes to the array in column-major order
- * 
- * @param mat array of characters
- * @param rowSize size of a row in mat
- * @param rowCount number of rows in mat
- * @param val character to be written to each element
- */
- void WriteCol(char mat[][ROW_SIZE], int rowSize, int rowCount, char val){
-    //loop through columns (row elements)
-    for(int i = 0; i < rowCount; i++){
-        //loop through rows
-        for(int j = 0; j < rowSize; j++){
-            //set element to val
             mat[i][j] = val;
         }
     }
  }
  
   /*
+ * Reads the array in column-major order
+ * 
+ * @param mat array of characters
+ * @param rowSize size of a row in mat
+ * @param rowCount number of rows in mat
+ * @param val character to be written to each element
+ */
+ void ReadCol(char mat[][ROW_SIZE], int rowSize, int rowCount){
+    //variable to read into
+    char x;
+    //loop through columns (row elements)
+    for(int i = 0; i < rowCount; i++){
+        //loop through elements in the current column
+        for(int j = 0; j < rowSize; j++){
+            //set element to val
+            x = mat[j][i];
+        }
+    }
+ }
+
+ /*
  * Reads the array in row-major order
  * 
  * @param mat array of characters
@@ -75,27 +96,6 @@
     //loop through rows
     for(int i = 0; i < rowCount; i++){
         //loop through elements in the current row
-        for(int j = 0; j < rowSize; j++){
-            //set element to val
-            x = mat[j][i];
-        }
-    }
- }
-
- /*
- * Reads the array in column-major order
- * 
- * @param mat array of characters
- * @param rowSize size of a row in mat
- * @param rowCount number of rows in mat
- * @param val character to be written to each element
- */
- void ReadCol(char mat[][ROW_SIZE], int rowSize, int rowCount){
-    //variable to read into
-    char x;
-    //loop through columns (row elements)
-    for(int i = 0; i < rowCount; i++){
-        //loop through rows
         for(int j = 0; j < rowSize; j++){
             //set element to val
             x = mat[i][j];
